@@ -28,6 +28,14 @@ python reolink-config-fix-region.py --help
 python reolink-config-fix-region.py <подкоманда> ...
 ```
 
+### Основная команда для запуска заблокированного клиента
+
+```bash
+python reolink-config-fix-region.py fix-remote-config --launch-reolink
+```
+
+- Убирает региональные ограничения в файле настроек, запускает клиент 
+
 ### `decrypt` — расшифровать store в stdout
 
 ```bash
@@ -87,21 +95,5 @@ node decrypt_once.js bcswebapp1234567 path/to/file.json com.reolink.app
 node try_iv.js
 ```
 
-По умолчанию читается `./data/com.reolink.app.client` (положите файл локально для тестов; **не коммитьте** реальные данные).
+По умолчанию читается `./data/com.reolink.app.client`.
 
-## Структура репозитория
-
-| Файл | Назначение |
-|------|------------|
-| `reolink-config-fix-region.py` | CLI: `decrypt`, `encrypt`, `fix-remote-config`; функции для импорта через `importlib` (имя файла с дефисом) |
-| `requirements.txt` | Зависимость Python |
-| `decrypt_once.js` / `try_iv.js` | Проверка расшифровки в Node + CryptoJS |
-| `crypto-js.min.js` | Библиотека CryptoJS для скриптов |
-
-## Лицензия и CryptoJS
-
-Укажите в репозитории свою лицензию проекта. Файл `crypto-js.min.js` относится к проекту [CryptoJS](https://github.com/brix/crypto-js) (лицензия проекта CryptoJS, обычно MIT) — сохраните совместимое уведомление при распространении.
-
-## Публикация на GitHub
-
-Кратко: создайте пустой репозиторий на GitHub, в каталоге проекта выполните `git init`, добавьте в первый коммит только отслеживаемые файлы (секреты и папку `data/` не коммитьте), `git remote add origin …`, `git push -u origin main`. Подробный чеклист держите у себя локально — файл `GITHUB.md` в `.gitignore` и **не должен** попадать в удалённый репозиторий.
