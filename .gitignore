@@ -1,0 +1,17 @@
+# Локальные данные Reolink — не коммитить
+data/
+*.old_*
+*_decrypted*.json
+
+# Секреты и окружение
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Локальная инструкция владельцу — не публиковать в репозиторий
+GITHUB.md
